@@ -1,0 +1,24 @@
+load("@gazelle//:def.bzl", "gazelle")
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+# gazelle:prefix github.com/jaqx0r/cross-module-bazel-test/b
+gazelle(
+    name = "gazelle",
+)
+
+go_library(
+    name = "b_lib",
+    srcs = ["b.go"],
+    importpath = "github.com/jaqx0r/cross-module-bazel-test/b",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//proto",
+        "@a//proto",
+    ],
+)
+
+go_binary(
+    name = "b",
+    embed = [":b_lib"],
+    visibility = ["//visibility:public"],
+)
